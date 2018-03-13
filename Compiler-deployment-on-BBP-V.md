@@ -258,7 +258,7 @@ We can achieve this by using sample `config.yaml` that we have already copied to
 
 ```
 compilers=(
-    'intel-parallel-studio@cluster.2018.1 +advisor+clck+daal+gdb+inspector+ipp+itac+mkl+mpi+rpath+shared+tbb'
+    'intel-parallel-studio@cluster.2018.1 +advisor+clck+daal+gdb+inspector+ipp+itac+mkl+mpi+rpath+shared+tbb+vtune'
     'pgi+network+nvidia'
     'gcc@5.4.0'
     'gcc@6.4.0'
