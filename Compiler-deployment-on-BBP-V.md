@@ -277,7 +277,15 @@ gcc/5.4.0      gcc/6.4.0      gcc/7.3.0  intel-parallel-studio/cluster.2018.1  l
 
 Alright! All our compilers are ready to use!
 
-> Note: For a network installation of PGI compilers, we must have to run below installation script on each system
+If you change naming scheme in `modules.yaml` then we can re-generate all modules as:
+
+```
+spack module refresh -m tcl -m lmod -y --delete-tree
+```
+
+#### PGI Compilers and Network Configuration
+
+For a network installation of PGI compilers, we must have to run below installation script on each system
 on the network where the compilers and tools will be available for use. For example, we installed PGI compilers on bbpviz1. If we try to use PGI compiler on bbpviz2, we get :
 
 ```
@@ -285,7 +293,7 @@ $ pgcc hello.c
 pgcc-Error-Please run makelocalrc to complete your installation
 ```
 
-> In this case we have to run following on every node where we are going to compile the code:
+In this case we have to run following on every node where users are going to use PGI compiler to compile the code:
 
 ```
 $ module load pgi/17.10
