@@ -97,8 +97,6 @@ packages_to_mirror=(
     'gcc@5.4.0'
     'gcc@6.4.0'
     'gcc@7.3.0'
-    'llvm@4.0.1'
-    'llvm@5.0.1'
     #'intel-parallel-studio@cluster.2018.1'
 )
 
@@ -241,8 +239,6 @@ compilers=(
     'gcc@5.4.0'
     'gcc@6.4.0'
     'gcc@7.3.0'
-    'llvm@4.0.1'
-    'llvm@5.0.1'
 )
 
 core_compiler='gcc@4.8.5'
