@@ -211,6 +211,30 @@ spack mirror add bbpv_spack_mirror $APPS_DIR_PATH/compilers/.mirror
 
 ```
 
+One can look at configurations that spack is going to use as:
+
+```
+→ spack config get config
+config:
+  install_tree: $APPS_DIR_PATH/compilers/install
+  template_dirs:
+  - $spack/templates
+  module_roots:
+    tcl: $APPS_DIR_PATH/compilers/modules/tcl
+    lmod: $APPS_DIR_PATH/compilers/modules/lmod
+    dotkit: $spack/share/spack/dotkit
+  build_stage:
+  - $tempdir
+  - /nfs/tmp2/$user
+  - $spack/var/spack/stage
+  source_cache: $APPS_DIR_PATH/compilers/.cache
+  misc_cache: ~/.spack/cache
+  verify_ssl: true
+  checksum: true
+  dirty: false
+  install_path_scheme: ${PACKAGE}-${VERSION}
+```
+
 
 ### Installing Compilers
 
@@ -297,4 +321,29 @@ $ which makelocalrc
 $APPS_DIR_PATH/compilers/install/pgi-17.10/linux86-64/17.10/bin/makelocalrc
 
 $ makelocalrc -x $APPS_DIR_PATH/compilers/install/pgi-17.10/linux86-64/17.10 -net $APPS_DIR_PATH/compilers/install/pgi-17.10/linux86-64/17.10
+```
+
+### Tools Deployment With Spack
+
+Once compielrs are installed, we can deploy common tools/debugger with Spack. It is best practice to separate compiler installation from other tools so that in case of system upgrade we can keep installed compilers and re-build all other tools/mpi etc.
+
+Lets copy the spack configurations for tools:
+
+```
+mkdir -p $HOME/.spack
+rm -rf $HOME/.spack/*
+cp $SPACK_ROOT/sysconfig/bbpv/tools/* $HOME/.spack/
+```
+
+We can now install allinea-forge as:
+
+
+```
+spack install allinea-forge
+```
+
+We can use installed modules as:
+
+```
+module use $APPS_DIR_PATH/tools/modules/tcl/linux-rhel7-x86_64/
 ```
