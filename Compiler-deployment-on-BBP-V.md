@@ -268,7 +268,7 @@ And now `module avail` will show installed compilers:
 $ module avail
 
 --------------------------------------- $APPS_DIR_PATH/compilers/modules/tcl/linux-rhel7-x86_64/ ---------------------------------------
-gcc/5.4.0      gcc/6.4.0      gcc/7.3.0  intel-parallel-studio/cluster.2018.1  llvm-4.0.1  llvm-5.0.1   pgi-17.10
+   gcc/5.4.0    gcc/6.4.0    gcc/7.3.0 (D)    intel-parallel-studio/cluster.2018.1    pgi/17.10
 ```
 
 Alright! All our compilers are ready to use!
