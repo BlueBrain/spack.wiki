@@ -7,7 +7,7 @@ First clone the Spack repository and stable branch for deployment:
 ```
 git clone https://github.com/BlueBrain/spack.git
 cd spack
-git checkout bbpv-0.1
+git checkout bbpv-0.3
 ```
 We will use `SPACK_ROOT` environmental variable that point to spack directory:
 
