@@ -7,7 +7,8 @@ First clone the Spack repository and stable branch for deployment:
 ```
 git clone https://github.com/BlueBrain/spack.git
 cd spack
-git checkout bbpv-0.3
+git pull
+git checkout bbpv-0.4
 ```
 We will use `SPACK_ROOT` environmental variable that point to spack directory:
 
@@ -332,6 +333,10 @@ Once compielrs are installed, we can deploy common tools/debugger with Spack. It
 
 export APPS_DIR_PATH=/gpfs/bbp.cscs.ch/apps/
 export SPACK_ROOT=/gpfs/bbp.cscs.ch/apps/spack/
+
+# update repository
+cd $SPACK_ROOT && git pull
+git checkout bbpv-0.4
 
 # likwid installation group
 
