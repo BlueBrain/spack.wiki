@@ -359,7 +359,7 @@ spack install allinea-forge/7.0
 spack install cuda/8.0.61
 spack install cuda/9.0.176
 spack install stat/3.0.1
-spack install likwid
+spack install likwid +setgid
 ```
 
 And if we want to re-generate all modules, do:
