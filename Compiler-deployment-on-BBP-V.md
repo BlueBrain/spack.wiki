@@ -333,6 +333,10 @@ Once compielrs are installed, we can deploy common tools/debugger with Spack. It
 export APPS_DIR_PATH=/gpfs/bbp.cscs.ch/apps/
 export SPACK_ROOT=/gpfs/bbp.cscs.ch/apps/spack/
 
+# likwid installation group
+
+export LIKWID_GROUP=likwid
+
 # initialise Spack environment as:
 
 export PATH=$SPACK_ROOT/bin:$PATH
