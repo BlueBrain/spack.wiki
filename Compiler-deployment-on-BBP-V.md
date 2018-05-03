@@ -327,6 +327,20 @@ $ makelocalrc -x $APPS_DIR_PATH/compilers/install/pgi-17.10/linux86-64/17.10 -ne
 
 Once compielrs are installed, we can deploy common tools/debugger with Spack. It is best practice to separate compiler installation from other tools so that in case of system upgrade we can keep installed compilers and re-build all other tools/mpi etc.
 
+Make sure following variables are set:
+
+```
+export APPS_DIR_PATH=/gpfs/bbp.cscs.ch/apps/
+export SPACK_ROOT=/gpfs/bbp.cscs.ch/apps/spack/
+```
+
+Initialise Spack environment as:
+
+```
+export PATH=$SPACK_ROOT/bin:$PATH
+source $SPACK_ROOT/share/spack/setup-env.sh
+```
+
 Lets copy the spack configurations for tools:
 
 ```
@@ -335,11 +349,21 @@ rm -rf $HOME/.spack/*
 cp $SPACK_ROOT/sysconfig/bbpv/tools/* $HOME/.spack/
 ```
 
-We can now install allinea-forge as:
+We can now install all tools as:
 
 
 ```
-spack install allinea-forge
+spack install allinea-forge/7.0
+spack install cuda/8.0.61
+spack install cuda/9.0.176
+spack install stat/3.0.1
+spack install likwid
+```
+
+And if we want to re-generate all modules, do:
+
+```
+spack module refresh --module-type tcl --delete-tree --yes
 ```
 
 We can use installed modules as:
