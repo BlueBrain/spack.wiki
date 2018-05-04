@@ -355,10 +355,10 @@ cp $SPACK_ROOT/sysconfig/bbpv/tools/* $HOME/.spack/
 
 # we can now install all tools as:
 
-spack install allinea-forge/7.0
-spack install cuda/8.0.61
-spack install cuda/9.0.176
-spack install stat/3.0.1
+spack install allinea-forge@7.0
+spack install cuda@8.0.61
+spack install cuda@9.0.176
+spack install stat@3.0.1
 spack install likwid +setgid
 ```
 
