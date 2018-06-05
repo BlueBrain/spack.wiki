@@ -1,6 +1,6 @@
-### Deploying compiler stack on BBP-V Using Spack ###
+### Deploying compiler stack on BB5 Using Spack ###
 
-These are brief instructions to deploy commercial compiler toolchain on BBP-V.
+These are brief instructions to deploy commercial compiler toolchain on BB5.
 
 First clone the Spack repository and stable branch for deployment:
 
