@@ -205,7 +205,7 @@ Lets copy the provided system configurations in `$HOME/.spack` where Spack will 
 ```
 mkdir -p $HOME/.spack
 rm -rf $HOME/.spack/*
-cp $SPACK_ROOT/sysconfig/bbpv/compilers/* $HOME/.spack/
+cp $SPACK_ROOT/sysconfig/bb5/compilers/* $HOME/.spack/
 
 # mirror config gets deleted, lets re-create
 spack mirror add bbpv_spack_mirror $APPS_DIR_PATH/compilers/.mirror
@@ -351,7 +351,7 @@ source $SPACK_ROOT/share/spack/setup-env.sh
 
 mkdir -p $HOME/.spack
 rm -rf $HOME/.spack/*
-cp $SPACK_ROOT/sysconfig/bbpv/tools/* $HOME/.spack/
+cp $SPACK_ROOT/sysconfig/bb5/tools/* $HOME/.spack/
 
 # we can now install all tools as:
 
