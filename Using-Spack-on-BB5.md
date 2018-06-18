@@ -16,6 +16,19 @@ To install neurodamus with plasticity model including coreneuron :
 spack install neurodamus@plasticity
 ```
 
+
+To install neurodamus with plasticity model including coreneuron for KNL: 
+
+```
+spack install neurodamus@plasticity ^coreneuron@plasticity +knl
+```
+
+To compile with O0 for debugging : 
+
+```
+spack install --keep-stage neurodamus@plasticity ^coreneuron@plasticity+debug ^neuron+debug
+```
+
 If you want CoreNEURON compiled for KNL:
 
 ```
