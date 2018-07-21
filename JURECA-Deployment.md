@@ -59,7 +59,7 @@ ln -s $(date '+%d-%m-%Y')/modules/tcl/linux-centos7-x86_64 latest
 #SBATCH --job-name=test-full
 #SBATCH --time=12:00:00
 #SBATCH --partition=largebooster
-##SBATCH --mail-user=email
+#SBATCH --mail-user=email
 #SBATCH --mail-type=ALL
 
 module purge all
