@@ -82,7 +82,7 @@ export MODULEPATH=$MODULEPATH:/marconi_work/HBP_CDP2_it/pkumbhar/HBP/marconi/ins
 #SBATCH -p knl_usr_prod
 #SBATCH --qos=knl_qos_bprod
 #SBATCH --mail-type=ALL
-#SBATCH --mail-user=pramod.s.kumbhar@gmail.com
+#SBATCH --mail-user=user.user@gmail.com
 #SBATCH --constraint=cache
 
 module load env-knl
