@@ -66,12 +66,12 @@ ln -s $(date '+%d-%m-%Y')/modules/tcl/linux-centos7-x86_64 latest
 chmod -R g+rx $DEPLOYMENT_HOME/install
 ```
 
-- Notify user for new deployment
+#### Notify user for new deployment
 ```
 export MODULEPATH=$MODULEPATH:/marconi_work/HBP_CDP2_it/pkumbhar/HBP/marconi/install/latest
 ```
 
-- Sample job script could be
+#### Sample job script could be
 ```
 #!/bin/bash
 #SBATCH --nodes=4
