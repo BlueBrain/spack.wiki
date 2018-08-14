@@ -260,6 +260,7 @@ We can achieve this by using sample `config.yaml` that we have already copied to
 ```
 compilers=(
     'intel-parallel-studio@cluster.2018.1 +advisor+clck+daal+gdb+inspector+ipp+itac+mkl+mpi+rpath+shared+tbb+vtune'
+    'intel@18.0.1'
     'pgi+network+nvidia'
     'gcc@5.4.0'
     'gcc@6.4.0'
@@ -293,7 +294,7 @@ And now `module avail` will show installed compilers:
 $ module avail
 
 --------------------------------------- $APPS_DIR_PATH/compilers/modules/tcl/linux-rhel7-x86_64/ ---------------------------------------
-   gcc/5.4.0    gcc/6.4.0    gcc/7.3.0 (D)    intel-parallel-studio/cluster.2018.1    pgi/17.10
+   gcc/5.4.0    gcc/6.4.0    gcc/7.3.0 (D)    intel-parallel-studio/cluster.2018.1    pgi/17.10  intel/18.0.1
 ```
 
 Alright! All our compilers are ready to use!
