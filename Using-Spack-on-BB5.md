@@ -4,8 +4,8 @@
 git clone https://github.com/BlueBrain/spack.git
 source spack/share/spack/setup-env.sh
 
-mkdir -p $HOME/.spack/linux
-ln -s spack/sysconfig/bb5/users $HOME/.spack/linux/
+mkdir -p spack/etc/spack/defaults/linux
+cp spack/sysconfig/bb5/users/* spack/etc/spack/defaults/linux/
 
 export SOFTS_DIR_PATH=$HOME/spack-softwares
 ```
