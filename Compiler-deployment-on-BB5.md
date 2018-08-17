@@ -361,6 +361,7 @@ spack install cuda@8.0.61
 spack install cuda@9.0.176
 spack install stat@3.0.1
 spack install likwid +setgid
+spack install cmake@3.12.0
 ```
 
 And if we want to re-generate all modules, do:
