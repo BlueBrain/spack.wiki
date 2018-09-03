@@ -121,7 +121,7 @@ srun --cpus-per-task=1 special -NFRAME 1024 $HOC_LIBRARY_PATH/init.hoc -mpi
 #SBATCH --job-name=test-hippo-cluster
 #SBATCH --time=6:00:00
 #SBATCH --partition=batch
-##SBATCH --mail-user=email
+#SBATCH --mail-user=email
 #SBATCH --mail-type=ALL
 
 module purge all
