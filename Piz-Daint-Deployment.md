@@ -18,7 +18,8 @@ set -x
 set -e
 
 # Deployment directory
-DEPLOYMENT_HOME=$HOME/HBP/daint
+BASE_DIR=/apps/hbp/ich002/hbp-spack-deployments
+DEPLOYMENT_HOME=$BASE_DIR/softwares/$(date '+%d-%m-%Y')
 mkdir -p $DEPLOYMENT_HOME
 mkdir -p $DEPLOYMENT_HOME/sources
 mkdir -p $DEPLOYMENT_HOME/install
@@ -37,18 +38,20 @@ mkdir -p $SPACK_ROOT/etc/spack/defaults/linux/
 cp $SPACK_ROOT/sysconfig/daint/* $SPACK_ROOT/etc/spack/defaults/linux/
 
 # Directory for deployment
-export SOFTS_DIR_PATH=/apps/hbp/ich002/hbp-spack-deployments/softwares/$(date '+%d-%m-%Y')
-mkdir -p $SOFTS_DIR_PATH
+export SOFTS_DIR_PATH=$DEPLOYMENT_HOME/install
 
 module swap PrgEnv-cray PrgEnv-intel
+module load daint-mc
+
 spack spec -Il neurodamus@hippocampus~coreneuron %intel
 spack install --keep-stage -v neurodamus@hippocampus~coreneuron %intel
 
-cd $DEPLOYMENT_HOME/install
-ln -s $(date '+%d-%m-%Y')/modules/tcl/cray-cnl6-haswell latest
+cd /apps/hbp/ich002/hbp-spack-deployments
+rm modules
+ln -s $BASE_DIR/softwares/$(date '+%d-%m-%Y')/modules/tcl/cray-cnl6-haswell modules
 ```
 
-- Notify user for new deployed modules : todo
+- Notify user for new deployed modules
 ```
- export MODULEPATH=$MODULEPATH:$HOME/HBP/daint/install/latest
+ export MODULEPATH=$MODULEPATH:/apps/hbp/ich002/hbp-spack-deployments/modules
 ```
