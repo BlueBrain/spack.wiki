@@ -7,7 +7,7 @@ $ cat ~/.ssh/config
 
 Host bbpcode.epfl.ch
     HostName bbpcode.epfl.ch
-    User GASPER_USERNAME
+    User YOUR_GASPER_USERNAME
 ```
 
 - Install simulation stack using script : 
@@ -58,4 +58,31 @@ ln -s $DEPLOYMENT_HOME/install/modules/tcl/cray-cnl6-haswell modules
 - Notify user for new deployed modules
 ```
  export MODULEPATH=$MODULEPATH:/apps/hbp/ich002/hbp-spack-deployments/modules
+```
+
+#### Sample Job Script
+
+To test small circuit target, you can use:
+
+```
+#!/bin/bash -l
+#SBATCH --job-name="test sim"
+#SBATCH --time=00:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-core=1
+#SBATCH --ntasks-per-node=36
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=debug
+#SBATCH --constraint=mc
+#SBATCH --output=simout-%j.log
+#SBATCH --error=simout-%j.log
+#SBATCH --mail-user=user.name@company.com
+#SBATCH --mail-type=ALL
+
+module swap PrgEnv-cray PrgEnv-intel
+export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/modules:$MODULEPATH
+
+module load neurodamus/hippocampus/intel
+
+time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
 ```
