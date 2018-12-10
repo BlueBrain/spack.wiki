@@ -26,10 +26,14 @@ system=
 
 while [ "$1" != "" ]; do
     case $1 in
-        -f | --cluster)         shift
+        -c | --cluster)         shift
                                 system=cluster
+                                module load Architecture/Haswell
+                                module load Intel IntelMPI
                                 ;;
-        -i | --booster )        system=booster
+        -b | --booster )        system=booster
+                                module load Architecture/KNL
+                                module load Intel IntelMPI
                                 ;;
         * )                     echo "Error : --cluster or --booster"
                                 exit 1
@@ -40,16 +44,14 @@ done
 set -e
 
 # Deployment directory
-DEPLOYMENT_HOME=$HOME/HBP/jureca-$system
+DEPLOYMENT_HOME=/p/project/cvsk25/vsk2514/HBP/jureca-$system
 mkdir -p $DEPLOYMENT_HOME
 mkdir -p $DEPLOYMENT_HOME/sources
 mkdir -p $DEPLOYMENT_HOME/install
 
-# Clone spack repository
+# Clone spack repository and setup environment
 cd $DEPLOYMENT_HOME/sources
 git clone https://github.com/BlueBrain/spack.git
-
-# Setup environment
 export SPACK_ROOT=`pwd`/spack
 export PATH=$SPACK_ROOT/bin:$PATH
 source $SPACK_ROOT/share/spack/setup-env.sh
@@ -62,8 +64,8 @@ cp $SPACK_ROOT/sysconfig/jureca-$system/* $SPACK_ROOT/etc/spack/defaults/linux/
 export SOFTS_DIR_PATH=$DEPLOYMENT_HOME/install/$(date '+%d-%m-%Y')
 mkdir -p $SOFTS_DIR_PATH
 
-spack spec -I neurodamus@hippocampus~coreneuron
-spack install --keep-stage -v neurodamus@hippocampus~coreneuron
+spack spec -I neurodamus@hippocampus~coreneuron~syntool
+spack install --dirty --keep-stage -v neurodamus@hippocampus~coreneuron~syntool
 
 cd $DEPLOYMENT_HOME/install
 ln -s $(date '+%d-%m-%Y')/modules/tcl/linux-centos7-x86_64 latest
@@ -81,9 +83,9 @@ $ bash -x hbp-cluster.sh --cluster  # for cluster partition
 
 - Notify user for new deployed modules
 ```
- export MODULEPATH=$MODULEPATH:$HOME/HBP/jureca-cluster/install/latest
+ export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-cluster/install/latest
 # or
- export MODULEPATH=$MODULEPATH:$HOME/HBP/jureca-booster/install/latest
+ export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-booster/install/latest
 ```
 
 ### Instructions for Using Software Stack
@@ -102,10 +104,10 @@ $ bash -x hbp-cluster.sh --cluster  # for cluster partition
 module purge all
 module load Architecture/KNL
 module load Intel
-module load IntelMPI/2018.1.163
-module load HDF5/1.8.19
+module load IntelMPI
+module load HDF5
 
-export MODULEPATH=$MODULEPATH:$HOME/HBP/jureca-booster/install/latest
+export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-booster/install/latest
 module load neurodamus/hippocampus
 
 export I_MPI_DEBUG=5
@@ -130,7 +132,7 @@ module load Intel
 module load IntelMPI
 module load HDF5
 
-export MODULEPATH=$MODULEPATH:/homec/vsk25/vsk2514/HBP/jureca-cluster/install/latest
+export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-cluster/install/latest
 module load neurodamus/hippocampus
 
 export I_MPI_DEBUG=5
