@@ -90,31 +90,6 @@ $ bash -x hbp-cluster.sh --cluster  # for cluster partition
 
 ### Instructions for Using Software Stack
 
-- Sample job script for knl/booster partition
-```
-#!/bin/bash
-#SBATCH --nodes=100
-#SBATCH --ntasks-per-node=68
-#SBATCH --job-name=test-full
-#SBATCH --time=12:00:00
-#SBATCH --partition=largebooster
-#SBATCH --mail-user=email
-#SBATCH --mail-type=ALL
-#SBATCH --account=vsk25
-
-module purge all
-module load Architecture/KNL
-module load Intel
-module load IntelMPI
-module load HDF5
-
-export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-booster/install/latest
-module load neurodamus/hippocampus
-
-export I_MPI_DEBUG=5
-srun --cpus-per-task=1 special -NFRAME 1024 $HOC_LIBRARY_PATH/init.hoc -mpi
-```
-
 - Sample job script for cpu/cluster partition
 
 ```
@@ -135,6 +110,31 @@ module load IntelMPI
 module load HDF5
 
 export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-cluster/install/latest
+module load neurodamus/hippocampus
+
+export I_MPI_DEBUG=5
+srun --cpus-per-task=1 special -NFRAME 1024 $HOC_LIBRARY_PATH/init.hoc -mpi
+```
+
+- Sample job script for knl/booster partition
+```
+#!/bin/bash
+#SBATCH --nodes=100
+#SBATCH --ntasks-per-node=68
+#SBATCH --job-name=test-full
+#SBATCH --time=12:00:00
+#SBATCH --partition=largebooster
+#SBATCH --mail-user=email
+#SBATCH --mail-type=ALL
+#SBATCH --account=vsk25
+
+module purge all
+module load Architecture/KNL
+module load Intel
+module load IntelMPI
+module load HDF5
+
+export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-booster/install/latest
 module load neurodamus/hippocampus
 
 export I_MPI_DEBUG=5
