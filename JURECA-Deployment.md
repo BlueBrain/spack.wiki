@@ -100,6 +100,7 @@ $ bash -x hbp-cluster.sh --cluster  # for cluster partition
 #SBATCH --partition=largebooster
 #SBATCH --mail-user=email
 #SBATCH --mail-type=ALL
+#SBATCH --account=vsk25
 
 module purge all
 module load Architecture/KNL
