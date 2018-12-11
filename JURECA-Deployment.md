@@ -125,6 +125,7 @@ srun --cpus-per-task=1 special -NFRAME 1024 $HOC_LIBRARY_PATH/init.hoc -mpi
 #SBATCH --partition=batch
 #SBATCH --mail-user=email
 #SBATCH --mail-type=ALL
+#SBATCH --account=vsk25
 
 module purge all
 module load Architecture/Haswell
