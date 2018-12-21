@@ -22,6 +22,9 @@ if [ "$1" == "" ]; then
     exit 1
 fi
 
+module --force purge all
+module use /usr/local/software/jureca/OtherStages
+
 system=
 
 while [ "$1" != "" ]; do
@@ -29,10 +32,12 @@ while [ "$1" != "" ]; do
         -c | --cluster)         shift
                                 system=cluster
                                 module load Architecture/Haswell
+                                module load Stages/2018a
                                 module load Intel IntelMPI
                                 ;;
         -b | --booster )        system=booster
                                 module load Architecture/KNL
+                                module load Stages/2018a
                                 module load Intel IntelMPI
                                 ;;
         * )                     echo "Error : --cluster or --booster"
@@ -44,7 +49,7 @@ done
 set -e
 
 # Deployment directory
-DEPLOYMENT_HOME=/p/project/cvsk25/vsk2514/HBP/jureca-$system
+DEPLOYMENT_HOME=`pwd`/HBP/jureca-$system/$(date '+%d-%m-%Y')
 mkdir -p $DEPLOYMENT_HOME
 mkdir -p $DEPLOYMENT_HOME/sources
 mkdir -p $DEPLOYMENT_HOME/install
@@ -52,6 +57,7 @@ mkdir -p $DEPLOYMENT_HOME/install
 # Clone spack repository and setup environment
 cd $DEPLOYMENT_HOME/sources
 git clone https://github.com/BlueBrain/spack.git
+
 export SPACK_ROOT=`pwd`/spack
 export PATH=$SPACK_ROOT/bin:$PATH
 source $SPACK_ROOT/share/spack/setup-env.sh
@@ -61,14 +67,22 @@ mkdir -p $SPACK_ROOT/etc/spack/defaults/linux/
 cp $SPACK_ROOT/sysconfig/jureca-$system/* $SPACK_ROOT/etc/spack/defaults/linux/
 
 # Directory for deployment
-export SOFTS_DIR_PATH=$DEPLOYMENT_HOME/install/$(date '+%d-%m-%Y')
+export SOFTS_DIR_PATH=$DEPLOYMENT_HOME/install/
 mkdir -p $SOFTS_DIR_PATH
 
-spack spec -I neurodamus@hippocampus~coreneuron~syntool
-spack install --dirty --keep-stage -v neurodamus@hippocampus~coreneuron~syntool
 
-cd $DEPLOYMENT_HOME/install
-ln -s $(date '+%d-%m-%Y')/modules/tcl/linux-centos7-x86_64 latest
+spack spec -I neurodamus@hippocampus~coreneuron~syntool ^intel-mpi-external
+spack install --dirty --keep-stage -v neurodamus@hippocampus~coreneuron~syntool ^intel-mpi-external
+
+spack spec -I -l py-bluepyopt ^python@2.7.15 ^intel-mpi-external
+spack install --dirty --keep-stage -v py-bluepyopt ^python@2.7.15 ^intel-mpi-external
+
+spack module tcl refresh --delete-tree -y
+
+# create symbolic link
+cd $DEPLOYMENT_HOME/../install
+rm latest
+ln -s ../$(date '+%d-%m-%Y')/install/modules/tcl/linux-centos7-x86_64 latest
 ```
 
 and invoke it as:
@@ -103,14 +117,19 @@ $ bash -x hbp-cluster.sh --cluster  # for cluster partition
 #SBATCH --mail-type=ALL
 #SBATCH --account=vsk25
 
-module purge all
+
+module --force purge all
+module use /usr/local/software/jureca/OtherStages
 module load Architecture/Haswell
-module load Intel
-module load IntelMPI
+module load Stages/2018a
+module load Intel IntelMPI imkl
 module load HDF5
 
-export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-cluster/install/latest
+export MODULEPATH=/p/project/cvsk25/vsk2514/HBP/jureca-cluster/install/latest:$MODULEPATH
+
+# module load py-bluepyopt
 module load neurodamus/hippocampus
+module list
 
 export I_MPI_DEBUG=5
 srun --cpus-per-task=1 special -NFRAME 1024 $HOC_LIBRARY_PATH/init.hoc -mpi
@@ -128,14 +147,18 @@ srun --cpus-per-task=1 special -NFRAME 1024 $HOC_LIBRARY_PATH/init.hoc -mpi
 #SBATCH --mail-type=ALL
 #SBATCH --account=vsk25
 
-module purge all
+
+module --force purge all
+module use /usr/local/software/jureca/OtherStages
 module load Architecture/KNL
-module load Intel
-module load IntelMPI
+module load Stages/2018a
+module load Intel IntelMPI imkl
 module load HDF5
 
-export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-booster/install/latest
+export MODULEPATH=/p/project/cvsk25/vsk2514/HBP/jureca-booster/install/latest:$MODULEPATH
+# module load py-bluepyopt
 module load neurodamus/hippocampus
+module list
 
 export I_MPI_DEBUG=5
 srun --cpus-per-task=1 special -NFRAME 1024 $HOC_LIBRARY_PATH/init.hoc -mpi
