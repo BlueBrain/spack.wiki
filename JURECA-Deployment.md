@@ -14,7 +14,6 @@ Host bbpcode.epfl.ch
 
 ```
 #!/bin/bash
-set -x
 
 # pass the argument of partition
 if [ "$1" == "" ]; then
@@ -22,7 +21,7 @@ if [ "$1" == "" ]; then
     exit 1
 fi
 
-module --force purge all
+module --force purge
 module use /usr/local/software/jureca/OtherStages
 
 system=
@@ -49,15 +48,14 @@ done
 set -e
 
 # Deployment directory
-DEPLOYMENT_HOME=`pwd`/HBP/jureca-$system/$(date '+%d-%m-%Y')
-mkdir -p $DEPLOYMENT_HOME
+date=$(date '+%d-%m-%Y')
+
+DEPLOYMENT_HOME=`pwd`/HBP/jureca-$system/$date
 mkdir -p $DEPLOYMENT_HOME/sources
-mkdir -p $DEPLOYMENT_HOME/install
 
 # Clone spack repository and setup environment
 cd $DEPLOYMENT_HOME/sources
 git clone https://github.com/BlueBrain/spack.git
-
 export SPACK_ROOT=`pwd`/spack
 export PATH=$SPACK_ROOT/bin:$PATH
 source $SPACK_ROOT/share/spack/setup-env.sh
@@ -67,22 +65,23 @@ mkdir -p $SPACK_ROOT/etc/spack/defaults/linux/
 cp $SPACK_ROOT/sysconfig/jureca-$system/* $SPACK_ROOT/etc/spack/defaults/linux/
 
 # Directory for deployment
-export SOFTS_DIR_PATH=$DEPLOYMENT_HOME/install/
-mkdir -p $SOFTS_DIR_PATH
+export SPACK_INSTALL_PREFIX=$DEPLOYMENT_HOME
 
+# Install packages
+spack spec -I py-matplotlib
+spack install --dirty --keep-stage -v py-matplotlib
+spack spec -I neurodamus@hippocampus~coreneuron~syntool
+spack install --dirty --keep-stage -v neurodamus@hippocampus~coreneuron~syntool
+spack spec -I -l py-bluepyopt
+spack install --dirty --keep-stage -v py-bluepyopt
 
-spack spec -I neurodamus@hippocampus~coreneuron~syntool ^intel-mpi-external
-spack install --dirty --keep-stage -v neurodamus@hippocampus~coreneuron~syntool ^intel-mpi-external
-
-spack spec -I -l py-bluepyopt ^python@2.7.15 ^intel-mpi-external
-spack install --dirty --keep-stage -v py-bluepyopt ^python@2.7.15 ^intel-mpi-external
-
+# Re-generate modules
 spack module tcl refresh --delete-tree -y
 
-# create symbolic link
-cd $DEPLOYMENT_HOME/../install
-rm latest
-ln -s ../$(date '+%d-%m-%Y')/install/modules/tcl/linux-centos7-x86_64 latest
+# Create symbolic link
+mkdir -p $DEPLOYMENT_HOME/../install && cd $DEPLOYMENT_HOME/../install
+rm -f latest
+ln -s $date/install/modules/tcl/linux-centos7-x86_64 latest
 ```
 
 and invoke it as:
