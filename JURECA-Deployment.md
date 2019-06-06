@@ -31,13 +31,13 @@ while [ "$1" != "" ]; do
         -c | --cluster)         shift
                                 system=cluster
                                 module load Architecture/Haswell
-                                module load Stages/2018a
-                                module load Intel IntelMPI
+                                module load Stages/2019a
+                                module load Intel ParaStationMPI/5.2.2-1-mt
                                 ;;
         -b | --booster )        system=booster
                                 module load Architecture/KNL
-                                module load Stages/2018a
-                                module load Intel IntelMPI
+                                module load Stages/2019a
+                                module load Intel ParaStationMPI/5.2.2-1-mt
                                 ;;
         * )                     echo "Error : --cluster or --booster"
                                 exit 1
@@ -68,12 +68,17 @@ cp $SPACK_ROOT/sysconfig/jureca-$system/* $SPACK_ROOT/etc/spack/defaults/linux/
 export SPACK_INSTALL_PREFIX=$DEPLOYMENT_HOME
 
 # Install packages
-spack spec -I py-matplotlib
-spack install --dirty --keep-stage -v py-matplotlib
-spack spec -I neurodamus@hippocampus~coreneuron~syntool
-spack install --dirty --keep-stage -v neurodamus@hippocampus~coreneuron~syntool
-spack spec -I -l py-bluepyopt
-spack install --dirty --keep-stage -v py-bluepyopt
+spack spec -I py-bluepy%gcc
+spack install --dirty --keep-stage -v py-bluepy%gcc
+spack spec -I -l py-bluepyopt%gcc^neuron~binary~mpi
+spack install --dirty --keep-stage -v py-bluepyopt%gcc^neuron~binary~mpi
+
+spack spec -I neurodamus@hippocampus%intel~coreneuron~syntool
+spack install --dirty --keep-stage -v neurodamus@hippocampus~coreneuron%intel~syntool
+spack spec -I neurodamus-hippocampus%intel~coreneuron
+spack install --dirty --keep-stage -v neurodamus-hippocampus~coreneuron%intel
+spack spec -I neurodamus-neocortex%intel~coreneuron
+spack install --dirty --keep-stage -v neurodamus-neocortex~coreneuron%intel
 
 # Re-generate modules
 spack module tcl refresh --delete-tree -y
@@ -96,9 +101,9 @@ $ bash -x hbp-cluster.sh --cluster  # for cluster partition
 
 - Notify user for new deployed modules
 ```
- export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-cluster/install/latest
+ export MODULEPATH=$MODULEPATH:/p/project/cvsk25/software-deployment/HBP/jureca-cluster/install/latest
 # or
- export MODULEPATH=$MODULEPATH:/p/project/cvsk25/vsk2514/HBP/jureca-booster/install/latest
+ export MODULEPATH=$MODULEPATH:/p/project/cvsk25/software-deployment/HBP/jureca-booster/install/latest
 ```
 
 ### Instructions for Using Software Stack
@@ -120,14 +125,14 @@ $ bash -x hbp-cluster.sh --cluster  # for cluster partition
 module --force purge all
 module use /usr/local/software/jureca/OtherStages
 module load Architecture/Haswell
-module load Stages/2018a
-module load Intel IntelMPI imkl
+module load Stages/2019a
+module load GCC Python/2.7.16
+module load Intel ParaStationMPI/5.2.2-1-mt imkl
 module load HDF5
 
-export MODULEPATH=/p/project/cvsk25/vsk2514/HBP/jureca-cluster/install/latest:$MODULEPATH
+export MODULEPATH=/p/project/cvsk25/software-deployment/HBP/jureca-cluster/install/latest:$MODULEPATH
 
-# module load py-bluepyopt
-module load neurodamus/hippocampus
+module load neurodamus-hippocampus
 module list
 
 export I_MPI_DEBUG=5
@@ -146,17 +151,17 @@ srun --cpus-per-task=1 special -NFRAME 1024 $HOC_LIBRARY_PATH/init.hoc -mpi
 #SBATCH --mail-type=ALL
 #SBATCH --account=vsk25
 
-
 module --force purge all
-module use /usr/local/software/jureca/OtherStages
+module use /usr/local/software/jurecabooster/OtherStages
 module load Architecture/KNL
-module load Stages/2018a
-module load Intel IntelMPI imkl
+module load Stages/2019a
+module load GCC Python/2.7.16
+module load Intel ParaStationMPI/5.2.2-1-mt imkl
 module load HDF5
 
-export MODULEPATH=/p/project/cvsk25/vsk2514/HBP/jureca-booster/install/latest:$MODULEPATH
-# module load py-bluepyopt
-module load neurodamus/hippocampus
+export MODULEPATH=/p/project/cvsk25/software-deployment/HBP/jureca-booster/install/latest:$MODULEPATH
+
+module load neurodamus-hippocampus
 module list
 
 export I_MPI_DEBUG=5
