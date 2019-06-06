@@ -80,7 +80,7 @@ To test small circuit target, you can use:
 
 module swap PrgEnv-cray PrgEnv-intel
 export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/softwares/05-06-2019/modules:$MODULEPATH
-module load neurodamus-hippocampus/0.2 cray-python/2.7.15.1
+module load neurodamus-hippocampus/0.2 neuron/7.6.6/intel cray-python/2.7.15.1
 
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
 ```
