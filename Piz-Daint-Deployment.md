@@ -52,11 +52,8 @@ spack install --keep-stage neurodamus@hippocampus~coreneuron~syntool %intel
 spack install --keep-stage neurodamus-neocortex %intel
 spack install --keep-stage neurodamus-hippocampus %intel
 
+ln -s $DEPLOYMENT_HOME/install/modules/tcl/cray-cnl6-haswell $DEPLOYMENT_HOME/modules
 chmod -R ugo-w $DEPLOYMENT_HOME
-
-#cd $BASE_DIR
-#rm modules
-#ln -s $DEPLOYMENT_HOME/install/modules/tcl/cray-cnl6-haswell modules
 ```
 
 - Notify user for new deployed modules
