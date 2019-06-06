@@ -20,6 +20,7 @@ set -e
 # Deployment directory
 BASE_DIR=/apps/hbp/ich002/hbp-spack-deployments
 DEPLOYMENT_HOME=$BASE_DIR/softwares/$(date '+%d-%m-%Y')
+
 mkdir -p $DEPLOYMENT_HOME
 mkdir -p $DEPLOYMENT_HOME/sources
 mkdir -p $DEPLOYMENT_HOME/install
@@ -35,6 +36,7 @@ export SPACK_ROOT=`pwd`/spack
 export PATH=$SPACK_ROOT/bin:$PATH
 source $SPACK_ROOT/share/spack/setup-env.sh
 
+chmod -R ugo+w $DEPLOYMENT_HOME
 # Copy configurations
 mkdir -p $SPACK_ROOT/etc/spack/defaults/cray/
 cp $SPACK_ROOT/sysconfig/daint/* $SPACK_ROOT/etc/spack/defaults/cray/
@@ -46,19 +48,19 @@ module swap PrgEnv-cray PrgEnv-intel
 module load daint-mc
 
 spack spec -Il neurodamus@hippocampus~coreneuron~syntool %intel
-spack install --keep-stage  --log-format=junit --log-file=install.xml neurodamus@hippocampus~coreneuron~syntool %intel
+spack install --keep-stage neurodamus@hippocampus~coreneuron~syntool %intel
+spack install --keep-stage neurodamus-neocortex %intel
+spack install --keep-stage neurodamus-hippocampus %intel
 
 chmod -R ugo-w $DEPLOYMENT_HOME
 
-cd $BASE_DIR
-rm modules
-ln -s $DEPLOYMENT_HOME/install/modules/tcl/cray-cnl6-haswell modules
+#cd $BASE_DIR
+#rm modules
+#ln -s $DEPLOYMENT_HOME/install/modules/tcl/cray-cnl6-haswell modules
 ```
 
 - Notify user for new deployed modules
-```
- export MODULEPATH=$MODULEPATH:/apps/hbp/ich002/hbp-spack-deployments/modules
-```
+
 
 #### Sample Job Script
 
@@ -80,9 +82,8 @@ To test small circuit target, you can use:
 #SBATCH --mail-type=ALL
 
 module swap PrgEnv-cray PrgEnv-intel
-export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/modules:$MODULEPATH
-
-module load neurodamus/hippocampus/intel
+export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/softwares/05-06-2019/install/modules/tcl/cray-cnl6-haswell:$MODULEPATH
+module load neurodamus-hippocampus/0.2 cray-python/2.7.15.1
 
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
 ```
