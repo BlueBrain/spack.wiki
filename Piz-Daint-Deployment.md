@@ -47,10 +47,9 @@ export SOFTS_DIR_PATH=$DEPLOYMENT_HOME/install
 module swap PrgEnv-cray PrgEnv-intel
 module load daint-mc
 
-spack spec -Il neurodamus@hippocampus~coreneuron~syntool %intel
-spack install --keep-stage neurodamus@hippocampus~coreneuron~syntool %intel
-spack install --keep-stage neurodamus-neocortex %intel
-spack install --keep-stage neurodamus-hippocampus %intel
+spack spec -Il neurodamus-neocortex+coreneuron %intel ^synapsetool%gcc@6.2.0
+spack install --keep-stage neurodamus-neocortex+coreneuron %intel ^synapsetool%gcc@6.2.0
+spack install --keep-stage neurodamus-hippocampus+coreneuron %intel ^synapsetool%gcc@6.2.0
 
 ln -s $DEPLOYMENT_HOME/install/modules/tcl/cray-cnl6-haswell $DEPLOYMENT_HOME/modules
 chmod -R ugo-w $DEPLOYMENT_HOME
