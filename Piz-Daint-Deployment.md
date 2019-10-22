@@ -53,6 +53,10 @@ spack install --keep-stage neurodamus-hippocampus+coreneuron %intel ^synapsetool
 
 ln -s $DEPLOYMENT_HOME/install/modules/tcl/cray-cnl6-haswell $DEPLOYMENT_HOME/modules
 chmod -R ugo-w $DEPLOYMENT_HOME
+
+cd $BASE_DIR
+rm modules
+ln -s $DEPLOYMENT_HOME/install/modules/tcl/cray-cnl6-haswell modules
 ```
 
 - Notify user for new deployed modules
@@ -62,7 +66,7 @@ chmod -R ugo-w $DEPLOYMENT_HOME
 
 To test small circuit target, you can use:
 
-```
+```bash
 #!/bin/bash -l
 #SBATCH --job-name="test sim"
 #SBATCH --time=00:30:00
@@ -77,9 +81,24 @@ To test small circuit target, you can use:
 #SBATCH --mail-user=user.name@company.com
 #SBATCH --mail-type=ALL
 
+export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/modules:$MODULEPATH
 module swap PrgEnv-cray PrgEnv-intel
-export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/softwares/05-06-2019/modules:$MODULEPATH
-module load neurodamus-hippocampus/0.2 neuron/7.6.6/intel cray-python/2.7.15.1
+module load neurodamus-hippocampus/0.4/intel neuron/7.6.8/intel cray-python/2.7.15.1
 
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
+```
+
+#### Using py-bluepy
+
+To use bluepy module, you can do:
+
+```bash
+export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/modules:$MODULEPATH
+module swap PrgEnv-cray PrgEnv-intel
+module load daint-mc
+module load cray-python/2.7.15.1 py-bluepy/0.13.5/gcc PyExtensions/2.7.15.1-CrayGNU-18.08
+
+$ python
+>>> import bluepy
+>>> import pandas
 ```
