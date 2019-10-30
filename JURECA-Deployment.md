@@ -126,9 +126,8 @@ module --force purge all
 module use /usr/local/software/jureca/OtherStages
 module load Architecture/Haswell
 module load Stages/2019a
-module load GCC Python/2.7.16
 module load Intel ParaStationMPI/5.2.2-1-mt imkl
-module load HDF5
+module load Boost Python/2.7.16 HDF5
 
 export MODULEPATH=/p/project/cvsk25/software-deployment/HBP/jureca-cluster/install/latest:$MODULEPATH
 
@@ -155,7 +154,7 @@ module --force purge all
 module use /usr/local/software/jurecabooster/OtherStages
 module load Architecture/KNL
 module load Stages/2019a
-module load GCC Python/2.7.16
+#module load GCC Python/2.7.16
 module load Intel ParaStationMPI/5.2.2-1-mt imkl
 module load HDF5
 
