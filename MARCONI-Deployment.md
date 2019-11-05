@@ -87,7 +87,6 @@ export MODULEPATH=$MODULEPATH:/marconi_work/HBP_CDP2_it/pkumbhar/HBP/marconi/ins
 #SBATCH --time=2:00:00
 #SBATCH --mem=86000
 #SBATCH -p knl_usr_prod
-#SBATCH --qos=knl_qos_bprod
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=user.user@gmail.com
 #SBATCH --constraint=cache
@@ -100,6 +99,6 @@ module load python/2.7.12
 export MODULEPATH=$MODULEPATH:/marconi_work/HBP_CDP2_it/pkumbhar/HBP/marconi/install/latest
 module load neurodamus-hippocampus
 
-/marconi_work/HBP_CDP2_it/pkumbhar/test-july-2018
+cd /marconi_work/HBP_CDP2_it/pkumbhar/test-july-2018
 mpirun special -mpi -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc
 ```
