@@ -57,10 +57,6 @@ module load intel/pe-xe-2018--binary
 module load intelmpi/2018--binary
 module load python/2.7.12
 
-spack uninstall -a -y -R neurodamus-hippocampus
-spack config get modules
-spack module tcl refresh --delete-tree -y
-
 # Install neurodamus
 spack spec -I neurodamus-hippocampus+coreneuron
 spack install --dirty neurodamus-hippocampus+coreneuron^coreneuron+knl
