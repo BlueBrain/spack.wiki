@@ -26,14 +26,16 @@ set -x
 set -e
 
 # Deployment directory
-DEPLOYMENT_HOME=/marconi_work/HBP_CDP2_it/pkumbhar/HBP/marconi
+date=$(date '+%d-%m-%Y')
+
+DEPLOYMENT_HOME=/marconi_work/HBP_CDP2_it/pkumbhar/HBP/marconi/$date
 mkdir -p $DEPLOYMENT_HOME
 mkdir -p $DEPLOYMENT_HOME/sources
 mkdir -p $DEPLOYMENT_HOME/install
 
 # Clone spack repository
 cd $DEPLOYMENT_HOME/sources
-git clone https://github.com/BlueBrain/spack.git
+[[ -d spack ]] || git clone https://github.com/BlueBrain/spack.git
 
 # Setup environment
 export SPACK_ROOT=`pwd`/spack
@@ -45,25 +47,30 @@ mkdir -p $SPACK_ROOT/etc/spack/defaults/linux/
 cp $SPACK_ROOT/sysconfig/marconi/* $SPACK_ROOT/etc/spack/defaults/linux/
 
 # Setup directory for deployment
-export SOFTS_DIR_PATH=$DEPLOYMENT_HOME/install/$(date '+%d-%m-%Y')
-mkdir -p $SOFTS_DIR_PATH
+export SPACK_INSTALL_PREFIX=$DEPLOYMENT_HOME
 
-# Clean environment and load modules (only python really requires)
+# Clean environment and load python
 module purge
 module load env-knl
-module load intel/pe-xe-2017--binary
-module load intelmpi/2017--binary
+module load gnu/6.1.0
+module load intel/pe-xe-2018--binary
+module load intelmpi/2018--binary
 module load python/2.7.12
 
-# Install neurodamus
-spack install --dirty neurodamus@hippocampus~coreneuron
+spack uninstall -a -y -R neurodamus-hippocampus
+spack config get modules
+spack module tcl refresh --delete-tree -y
 
-# Link module path to latest installation
-cd $DEPLOYMENT_HOME/install
-ln -s $(date '+%d-%m-%Y')/modules/tcl/linux-centos7-x86_64 latest
+# Install neurodamus
+spack spec -I neurodamus-hippocampus+coreneuron
+spack install --dirty neurodamus-hippocampus+coreneuron^coreneuron+knl
+
+mkdir -p $DEPLOYMENT_HOME/../install && cd $DEPLOYMENT_HOME/../install
+rm -f latest
+ln -s $DEPLOYMENT_HOME/modules/tcl/linux-centos7-x86_64 latest
 
 # Change permissions
-chmod -R g+rx $DEPLOYMENT_HOME/install
+chmod -R g+rx $DEPLOYMENT_HOME
 ```
 
 #### Notify user for new deployment
@@ -86,11 +93,12 @@ export MODULEPATH=$MODULEPATH:/marconi_work/HBP_CDP2_it/pkumbhar/HBP/marconi/ins
 #SBATCH --constraint=cache
 
 module load env-knl
-module load intel/pe-xe-2017--binary
-module load intelmpi/2017--binary
+module load intel/pe-xe-2018--binary
+module load intelmpi/2018--binary
+module load python/2.7.12
 
 export MODULEPATH=$MODULEPATH:/marconi_work/HBP_CDP2_it/pkumbhar/HBP/marconi/install/latest
-module load neurodamus/hippocampus
+module load neurodamus-hippocampus
 
 /marconi_work/HBP_CDP2_it/pkumbhar/test-july-2018
 mpirun special -mpi -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc
