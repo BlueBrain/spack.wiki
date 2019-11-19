@@ -83,12 +83,13 @@ To test small circuit target, you can use:
 
 export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/modules:$MODULEPATH
 module swap PrgEnv-cray PrgEnv-intel
-module load neurodamus-hippocampus/0.4/intel neuron/7.6.8/intel cray-python/2.7.15.1
+module load neurodamus-hippocampus/0.4/intel neuron/7.6.8/intel cray-python/2.7.15.7
 
+export HDF5_USE_FILE_LOCKING=FALSE
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
 ```
 
-#### Using py-bluepy
+#### Using py-bluepy or BluePyOpt
 
 To use bluepy module, you can do:
 
@@ -96,9 +97,10 @@ To use bluepy module, you can do:
 export MODULEPATH=/apps/hbp/ich002/hbp-spack-deployments/modules:$MODULEPATH
 module swap PrgEnv-cray PrgEnv-intel
 module load daint-mc
-module load cray-python/2.7.15.1 py-bluepy/0.13.5/gcc PyExtensions/2.7.15.1-CrayGNU-18.08
+module load cray-python/2.7.15.7 py-bluepy/0.14.1/gcc py-bluepyopt/1.6.56/gcc PyExtensions/2.7.15.7-CrayGNU-19.10 neuron/7.6.8/gcc
 
 $ python
 >>> import bluepy
 >>> import pandas
+>>> import bluepyopt
 ```
