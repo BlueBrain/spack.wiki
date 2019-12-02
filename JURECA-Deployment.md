@@ -25,16 +25,19 @@ module --force purge
 module use /usr/local/software/jureca/OtherStages
 
 system=
+cnrn_variant=
 
 while [ "$1" != "" ]; do
     case $1 in
         -c | --cluster)         shift
                                 system=cluster
+                                cnrn_variant=~knl
                                 module load Architecture/Haswell
                                 module load Stages/2019a
                                 module load Intel ParaStationMPI/5.2.2-1-mt
                                 ;;
         -b | --booster )        system=booster
+                                cnrn_variant=+knl
                                 module load Architecture/KNL
                                 module load Stages/2019a
                                 module load Intel ParaStationMPI/5.2.2-1-mt
@@ -73,12 +76,8 @@ spack install --dirty --keep-stage -v py-bluepy%gcc
 spack spec -I -l py-bluepyopt%gcc^neuron~binary~mpi
 spack install --dirty --keep-stage -v py-bluepyopt%gcc^neuron~binary~mpi
 
-spack spec -I neurodamus@hippocampus%intel~coreneuron~syntool
-spack install --dirty --keep-stage -v neurodamus@hippocampus~coreneuron%intel~syntool
-spack spec -I neurodamus-hippocampus%intel~coreneuron
-spack install --dirty --keep-stage -v neurodamus-hippocampus~coreneuron%intel
-spack spec -I neurodamus-neocortex%intel~coreneuron
-spack install --dirty --keep-stage -v neurodamus-neocortex~coreneuron%intel
+spack spec -I neurodamus-hippocampus%intel~coreneuron^coreneuron${cnrn_variant}
+spack install --dirty --keep-stage -v neurodamus-hippocampus~coreneuron%intel^coreneuron${cnrn_variant}
 
 # Re-generate modules
 spack module tcl refresh --delete-tree -y
