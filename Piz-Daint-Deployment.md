@@ -104,3 +104,16 @@ $ python
 >>> import pandas
 >>> import bluepyopt
 ```
+
+
+### Visualisation stack deployment on Piz Daint
+
+
+
+Emsim is deployed as an AppImage
+```
+/apps/hbp/ich002/hbp-visualisation-deployements/emsim/startEmsim.sh
+```
+
+Brayns is composed of two components (braynsService (backend) and brayns-ui (web frontend):
+```/apps/hbp/ich002/hbp-visualisation-deployements/brayns/startBrayns.sh```
