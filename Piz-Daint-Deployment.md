@@ -110,10 +110,8 @@ $ python
 
 
 
-Emsim is deployed as an AppImage
-```
-/apps/hbp/ich002/hbp-visualisation-deployements/emsim/startEmsim.sh
-```
+Emsim is deployed as an AppImage:
+```/apps/hbp/ich002/hbp-visualisation-deployements/emsim/startEmsim.sh```
 
 Brayns is composed of two components (braynsService (backend) and brayns-ui (web frontend):
 ```/apps/hbp/ich002/hbp-visualisation-deployements/brayns/startBrayns.sh```
