@@ -34,13 +34,13 @@ while [ "$1" != "" ]; do
                                 cnrn_variant=~knl
                                 module load Architecture/Haswell
                                 module load Stages/2019a
-                                module load Intel ParaStationMPI/5.2.2-1-mt
+                                module load Intel ParaStationMPI/5.2.2-1-mt HDF5
                                 ;;
         -b | --booster )        system=booster
                                 cnrn_variant=+knl
                                 module load Architecture/KNL
                                 module load Stages/2019a
-                                module load Intel ParaStationMPI/5.2.2-1-mt
+                                module load Intel ParaStationMPI/5.2.2-1-mt HDF5
                                 ;;
         * )                     echo "Error : --cluster or --booster"
                                 exit 1
@@ -71,13 +71,16 @@ cp $SPACK_ROOT/sysconfig/jureca-$system/* $SPACK_ROOT/etc/spack/defaults/linux/
 export SPACK_INSTALL_PREFIX=$DEPLOYMENT_HOME
 
 # Install packages
-spack spec -I py-bluepy%gcc
-spack install --dirty --keep-stage -v py-bluepy%gcc
-spack spec -I -l py-bluepyopt%gcc^neuron~binary~mpi
-spack install --dirty --keep-stage -v py-bluepyopt%gcc^neuron~binary~mpi
+spack spec -I py-bluepy%gcc ^python@2.7.15 ^py-numpy@1.16.5
+spack install --dirty --keep-stage -v py-bluepy%gcc ^python@2.7.15 ^py-numpy@1.16.5
+spack spec -I -l py-bluepyopt%gcc^neuron~binary~mpi ^python@2.7.15 ^py-numpy@1.16.5
+spack install --dirty --keep-stage -v py-bluepyopt%gcc^neuron~binary~mpi ^python@2.7.15 ^py-numpy@1.16.5
+spack spec -I neurodamus-hippocampus%intel+coreneuron^coreneuron${cnrn_variant} ^python@2.7.15 ^py-numpy@1.16.5
+spack install --dirty --keep-stage -v neurodamus-hippocampus+coreneuron%intel^coreneuron${cnrn_variant} ^python@2.7.15 ^py-numpy@1.16.5
 
-spack spec -I neurodamus-hippocampus%intel~coreneuron^coreneuron${cnrn_variant}
-spack install --dirty --keep-stage -v neurodamus-hippocampus~coreneuron%intel^coreneuron${cnrn_variant}
+module load Python/3.6.8
+spack spec -I neuron~mpi ^python@3.6.8
+spack install --dirty --keep-stage -v neuron~mpi ^python@3.6.8
 
 # Re-generate modules
 spack module tcl refresh --delete-tree -y
