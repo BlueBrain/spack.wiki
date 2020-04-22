@@ -9,7 +9,7 @@ Host bbpcode.epfl.ch
 ```
 ### Instructions for Using Software Stack
 
-- Run a simulation with small circuit target
+- Run a simulation / usage of bluepyopt
 ```
 #!/bin/bash
 #SBATCH --nodes=4
