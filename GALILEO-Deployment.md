@@ -1,4 +1,4 @@
-### 
+### Instructions for Using Software Stack
 
 - Usage of BluepyOpt
 ```
