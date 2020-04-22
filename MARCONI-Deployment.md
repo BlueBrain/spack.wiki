@@ -9,7 +9,7 @@ Host bbpcode.epfl.ch
 ```
 ### Instructions for Using Software Stack
 
-- Run a simulation / usage of bluepyopt
+- Run a simulation
 ```
 #!/bin/bash
 #SBATCH --nodes=4
@@ -35,6 +35,8 @@ module load neurodamus-hippocampus
 cd /marconi_work/HBP_CDP2_it/pkumbhar/test-july-2018
 mpirun special -mpi -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc
 ```
+
+- Usage of BluepyOpt
 
 #### Why we need to use `--dirty` option on Marconi?
 
