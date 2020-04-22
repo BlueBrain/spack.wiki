@@ -35,7 +35,7 @@ time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
 
 ```bash
 module load daint-mc cray-python/3.6.5.7 PyExtensions/3.6.5.7-CrayGNU-19.10
-ii
+
 module use /apps/hbp/ich002/hbp-spack-deployments/softwares/25-03-2020/install/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
