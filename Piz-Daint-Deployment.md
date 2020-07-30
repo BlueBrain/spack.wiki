@@ -1,4 +1,28 @@
+### List of latest packages deployed
+
+- neurodamus-hippocampus/0.4
+- neurodamus-neocortex/0.3
+- neurodamus-mousify/0.3
+- neuron/7.8.0c
+- py-neurodamus/1.2.1
+
+**TODO**
+- py-bluepy/0.14.8
+- py-bluepyopt/1.9.27
+- py-sonata-network-reduction/0.0.9
+- py-bglibpy/4.2.23
+- psp-validation/0.3.0
+
 ### Instructions for Using Software Stack
+
+- Make sure SSH key from JURECA account is added to bbpcode and SSH config is in place:	
+
+```	
+$ cat ~/.ssh/config	
+Host bbpcode.epfl.ch	
+    HostName bbpcode.epfl.ch	
+    User GASPER_USERNAME	
+```	
 
 - Run a simulation with small circuit target
 
@@ -17,9 +41,10 @@
 #SBATCH --mail-user=user.name@company.com
 #SBATCH --mail-type=ALL
 
+module load PrgEnv-intel
 module load daint-mc cray-python/3.6.5.7 PyExtensions/3.6.5.7-CrayGNU-19.10
 
-module use /apps/hbp/ich002/hbp-spack-deployments/softwares/25-03-2020/install/modules/tcl/cray-cnl7-haswell
+module use /apps/hbp/ich002/hbp-spack-deployments/softwares/28-07-2020/install/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
 module load neuron/7.8.0b
@@ -29,6 +54,14 @@ module load neurodamus-hippocampus/0.4
 
 export HDF5_USE_FILE_LOCKING=FALSE
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
+
+# Run the simulation with neurodamus py instead
+module load h5py/2.8.0-CrayGNU-19.10-python3-serial
+module load py-neurodamus
+
+export HDF5_USE_FILE_LOCKING=FALSE
+export NEURON_INIT_MPI=1
+srun neurodamus BlueConfig
 ```
 
 - Using py-bluepy or BluePyOpt
