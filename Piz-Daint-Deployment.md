@@ -41,6 +41,7 @@ Host bbpcode.epfl.ch
 #SBATCH --mail-user=user.name@company.com
 #SBATCH --mail-type=ALL
 
+module purge
 module load PrgEnv-intel
 module load daint-mc cray-python/3.6.5.7 PyExtensions/3.6.5.7-CrayGNU-19.10
 
