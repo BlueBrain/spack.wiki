@@ -46,7 +46,7 @@ module load daint-mc cray-python/3.6.5.7 PyExtensions/3.6.5.7-CrayGNU-19.10
 module use /apps/hbp/ich002/hbp-spack-deployments/softwares/28-07-2020/install/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
-module load neuron/7.8.0b
+module load neuron/7.8.0c
 
 # load only relevant modules needed for your job
 module load neurodamus-hippocampus/0.4
@@ -68,15 +68,15 @@ srun neurodamus BlueConfig
 ```bash
 module load daint-mc cray-python/3.6.5.7 PyExtensions/3.6.5.7-CrayGNU-19.10
 
-module use /apps/hbp/ich002/hbp-spack-deployments/softwares/25-03-2020/install/modules/tcl/cray-cnl7-haswell
+module use /apps/hbp/ich002/hbp-spack-deployments/softwares/28-07-2020/install/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
-module load neuron/7.8.0b
+module load neuron/7.8.0c
 
 # load only relevant modules needed for your job
-module load py-bluepyopt/1.9.12
-module load py-sonata-network-reduction/0.0.6
-module load py-bluepy/0.14.6
+module load py-bluepyopt
+module load py-sonata-network-reduction
+module load py-bluepy
 module load psp-validation
 
 $ python
