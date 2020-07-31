@@ -5,8 +5,6 @@
 - neurodamus-mousify/0.3
 - neuron/7.8.0c
 - py-neurodamus/1.2.1
-
-**TODO**
 - py-bluepy/0.14.8
 - py-bluepyopt/1.9.27
 - py-sonata-network-reduction/0.0.9
@@ -79,6 +77,7 @@ module load neuron/7.8.0b
 module load py-bluepyopt/1.9.12
 module load py-sonata-network-reduction/0.0.6
 module load py-bluepy/0.14.6
+module load psp-validation
 
 $ python
 >>> import bluepy
