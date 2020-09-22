@@ -4,12 +4,12 @@
 - neurodamus-neocortex/0.3
 - neurodamus-mousify/0.3
 - neuron/7.8.0c
-- py-neurodamus/1.2.1
-- py-bluepy/0.14.8
-- py-bluepyopt/1.9.27
-- py-sonata-network-reduction/0.0.9
-- py-bglibpy/4.2.23
-- psp-validation/0.3.0
+- py-neurodamus/1.3.0
+- py-bluepy/0.14.12
+- py-bluepyopt/1.9.37
+- py-sonata-network-reduction/0.0.10
+- py-bglibpy/4.3.15
+- psp-validation/0.3.1
 
 ### Instructions for Using Software Stack
 
@@ -41,9 +41,8 @@ Host bbpcode.epfl.ch
 
 module purge
 module load PrgEnv-intel
-module load daint-mc cray-python/3.6.5.7 PyExtensions/3.6.5.7-CrayGNU-19.10
-
-module use /apps/hbp/ich002/hbp-spack-deployments/softwares/28-07-2020/install/modules/tcl/cray-cnl7-haswell
+module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.08
+module use /apps/hbp/ich002/hbp-spack-deployments/softwares/15-09-2020/install/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
 module load neuron/7.8.0c
@@ -55,7 +54,7 @@ export HDF5_USE_FILE_LOCKING=FALSE
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
 
 # Run the simulation with neurodamus py instead
-module load h5py/2.8.0-CrayGNU-19.10-python3-serial
+module load py-bluepy # h5py
 module load py-neurodamus
 
 export HDF5_USE_FILE_LOCKING=FALSE
@@ -66,9 +65,9 @@ srun neurodamus BlueConfig
 - Using py-bluepy or BluePyOpt
 
 ```bash
-module load daint-mc cray-python/3.6.5.7 PyExtensions/3.6.5.7-CrayGNU-19.10
+module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.08
 
-module use /apps/hbp/ich002/hbp-spack-deployments/softwares/28-07-2020/install/modules/tcl/cray-cnl7-haswell
+module use /apps/hbp/ich002/hbp-spack-deployments/softwares/15-09-2020/install/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
 module load neuron/7.8.0c
