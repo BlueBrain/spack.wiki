@@ -24,21 +24,17 @@ Host bbpcode.epfl.ch
 
 ```bash
 #!/bin/bash -l
-#SBATCH --job-name="test sim"
-#SBATCH --time=00:30:00
-#SBATCH --nodes=1
-#SBATCH --ntasks-per-core=1
-#SBATCH --ntasks-per-node=36
-#SBATCH --cpus-per-task=1
-#SBATCH --partition=<partitionName>
-#SBATCH --constraint=mc
-#SBATCH --output=simout-%j.log
-#SBATCH --error=simout-%j.log
-#SBATCH --mail-user=user.name@company.com
+#SBATCH --nodes=100
+#SBATCH --ntasks-per-node=24
+#SBATCH --job-name=test-hippo-cluster
+#SBATCH --time=6:00:00
+#SBATCH --partition=batch
+#SBATCH --mail-user=email
 #SBATCH --mail-type=ALL
+#SBATCH --account=vsk25
 
 module purge
-module load Intel/2019.5.281-GCC-8.3.0 IntelMPI/2019.6.154
+module load Intel/2019.5.281-GCC-8.3.0 IntelMPI/2019.6.154 HDF5
 module use /p/project/cvsk25/software-deployment/HBP/jusuf/10-08-2020/modules/tcl/linux-centos7-zen
 
 # load only relevant modules needed for your job
