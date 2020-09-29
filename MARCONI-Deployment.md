@@ -1,3 +1,10 @@
+### List of latest packages deployed
+
+- neurodamus-hippocampus/0.4
+- neurodamus-neocortex/0.3
+- neuron/7.8.0c
+- py-neurodamus/1.3.0
+
 ### Instructions for Using Software Stack
 
 - Run a simulation
@@ -18,12 +25,12 @@ module load spectrum_mpi/10.3.1--binary boost/1.72.0--spectrum_mpi--10.3.1--bina
 export LD_LIBRARY_PATH=/cineca/prod/opt/compilers/python/3.7.8/none/lib:$LD_LIBRARY_PATH
 
 module use /m100/home/userexternal/jblancoa/hbp-spack-deployments/softwares/27-08-2020/install/modules/tcl/linux-rhel7-power9le
-
-# Run neurodamus
 module load neurodamus-neocortex/0.3
+
+# Run the simulation
 mpirun special -mpi -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc
 
-# Run neurodamus-py
+# Run the simulation with neurodamus py instead
 module load py-neurodamus
 mpirun neurodamus BlueConfig
 ```
