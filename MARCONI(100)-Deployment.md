@@ -26,10 +26,10 @@ export LD_LIBRARY_PATH=/cineca/prod/opt/compilers/python/3.7.8/none/lib:$LD_LIBR
 module use /m100_work/Pra18_4575_0/software/07-10-2020/install/modules/tcl/linux-rhel7-power9le
 module load neurodamus-hippocampus/0.4
 
-# Run the simulation
+# Run the simulation with (old) neurodamus-hoc
 mpirun special -mpi -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc
 
-# Run the simulation with neurodamus py instead
+# Run the simulation with (new) neurodamus-py instead
 module load py-neurodamus
 mpirun neurodamus BlueConfig
 ```
