@@ -24,7 +24,7 @@ module load spectrum_mpi/10.3.1--binary boost/1.72.0--spectrum_mpi--10.3.1--bina
 # python 3.7.8
 export LD_LIBRARY_PATH=/cineca/prod/opt/compilers/python/3.7.8/none/lib:$LD_LIBRARY_PATH
 
-module use /m100/home/userexternal/jblancoa/hbp-spack-deployments/softwares/27-08-2020/install/modules/tcl/linux-rhel7-power9le
+module use /m100_work/Pra18_4575_0/software/07-10-2020/install/modules/tcl/linux-rhel7-power9le
 module load neurodamus-neocortex/0.3
 
 # Run the simulation
