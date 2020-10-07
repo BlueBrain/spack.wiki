@@ -36,3 +36,5 @@ mpirun neurodamus BlueConfig
 ```
 
 ### Running Olfactory Bulb 3D model on GPU with NEURON+CoreNEURON
+
+See README instructions in [HumanBrainProject/olfactory-bulb-3d](https://github.com/HumanBrainProject/olfactory-bulb-3d#how-to-run-this-model-on-marconi100) repository.
