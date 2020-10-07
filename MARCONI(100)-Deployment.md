@@ -34,3 +34,5 @@ mpirun special -mpi -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc
 module load py-neurodamus
 mpirun neurodamus BlueConfig
 ```
+
+### Running Olfactory Bulb 3D model on GPU with NEURON+CoreNEURON
