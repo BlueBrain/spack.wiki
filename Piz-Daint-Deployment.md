@@ -42,13 +42,13 @@ Host bbpcode.epfl.ch
 module purge
 module load PrgEnv-intel
 module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.08
-module use /apps/hbp/ich002/hbp-spack-deployments/softwares/15-09-2020/install/modules/tcl/cray-cnl7-haswell
+module use /apps/hbp/ich002/hbp-spack-deployments/softwares/27-10-2020/install/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
-module load neuron/7.8.0c
+module load neuron/7.9.0a
 
 # load only relevant modules needed for your job
-module load neurodamus-hippocampus/0.4
+module load neurodamus-hippocampus/1.0
 
 export HDF5_USE_FILE_LOCKING=FALSE
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
@@ -67,10 +67,10 @@ srun neurodamus BlueConfig
 ```bash
 module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.08
 
-module use /apps/hbp/ich002/hbp-spack-deployments/softwares/15-09-2020/install/modules/tcl/cray-cnl7-haswell
+module use /apps/hbp/ich002/hbp-spack-deployments/softwares/27-10-2020/install/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
-module load neuron/7.8.0c
+module load neuron/7.9.0a
 
 # load only relevant modules needed for your job
 module load py-bluepyopt
