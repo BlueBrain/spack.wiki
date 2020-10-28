@@ -1,14 +1,14 @@
 ### List of latest packages deployed
 
-- neurodamus-hippocampus/0.4
-- neurodamus-neocortex/0.3
-- neurodamus-mousify/0.3
-- neuron/7.8.0c
-- py-neurodamus/1.3.0
-- py-bluepy/0.14.12
+- neurodamus-hippocampus/1.0
+- neurodamus-neocortex/1.0
+- neurodamus-mousify/1.0
+- neuron/7.9.0a
+- py-neurodamus/2.0.0
+- py-bluepy/0.14.14
 - py-bluepyopt/1.9.37
-- py-sonata-network-reduction/0.0.10
-- py-bglibpy/4.3.15
+- py-sonata-network-reduction/0.1.0
+- py-bglibpy/4.4.10
 - psp-validation/0.3.1
 
 ### Instructions for Using Software Stack
