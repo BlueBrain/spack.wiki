@@ -31,7 +31,7 @@ Host bbpcode.epfl.ch
 #SBATCH --partition=batch
 #SBATCH --mail-user=email
 #SBATCH --mail-type=ALL
-#SBATCH --account=vsk25
+#SBATCH --account=icei-hbp-2020-0001
 
 module purge
 module load Intel/2019.5.281-GCC-8.3.0 IntelMPI/2019.6.154 HDF5
