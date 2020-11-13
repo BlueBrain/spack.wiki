@@ -13,7 +13,7 @@
 
 ### Instructions for Using Software Stack
 
-- Make sure SSH key from JURECA account is added to bbpcode and SSH config is in place:	
+- Make sure SSH key from Piz-Daint account is added to bbpcode and SSH config is in place:	
 
 ```	
 $ cat ~/.ssh/config	
@@ -50,6 +50,11 @@ module load neuron/7.9.0a
 # load only relevant modules needed for your job
 module load neurodamus-hippocampus/1.0
 
+# Avoid warnings during execution
+export PMI_NO_FORK=1
+export PMI_NO_PREINITIALIZE=1
+export PMI_MMAP_SYNC_WAIT_TIME=300
+
 export HDF5_USE_FILE_LOCKING=FALSE
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
 
@@ -59,7 +64,8 @@ module load py-neurodamus
 
 export HDF5_USE_FILE_LOCKING=FALSE
 export NEURON_INIT_MPI=1
-srun neurodamus BlueConfig
+# srun neurodamus BlueConfig
+srun special -mpi -python $NEURODAMUS_PYTHON/init.py
 ```
 
 - Using py-bluepy or BluePyOpt
@@ -77,6 +83,11 @@ module load py-bluepyopt
 module load py-sonata-network-reduction
 module load py-bluepy
 module load psp-validation
+
+# Avoid warnings during execution
+export PMI_NO_FORK=1
+export PMI_NO_PREINITIALIZE=1
+export PMI_MMAP_SYNC_WAIT_TIME=300
 
 $ python
 >>> import bluepy
