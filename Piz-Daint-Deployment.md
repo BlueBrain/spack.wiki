@@ -1,10 +1,8 @@
 ### List of latest packages deployed
 
-- neurodamus-hippocampus/1.0
-- neurodamus-neocortex/1.0
-- neurodamus-mousify/1.0
+- neurodamus-hippocampus/1.3-3.1.0
 - neuron/7.9.0a
-- py-neurodamus/2.0.0
+- py-neurodamus/2.2.1
 - py-bluepy/0.14.14
 - py-bluepyopt/1.9.37
 - py-sonata-network-reduction/0.1.0
@@ -38,6 +36,7 @@ Host bbpcode.epfl.ch
 #SBATCH --error=simout-%j.log
 #SBATCH --mail-user=user.name@company.com
 #SBATCH --mail-type=ALL
+#SBATCH --account= ich002
 
 module purge
 module load PrgEnv-intel
@@ -48,24 +47,18 @@ module use /apps/hbp/ich002/hbp-spack-deployments/softwares/27-10-2020/install/m
 module load neuron/7.9.0a
 
 # load only relevant modules needed for your job
-module load neurodamus-hippocampus/1.0
+module load neurodamus-hippocampus/1.3-3.1.0 py-neurodamus/2.2.1
 
 # Avoid warnings during execution
 export PMI_NO_FORK=1
 export PMI_NO_PREINITIALIZE=1
 export PMI_MMAP_SYNC_WAIT_TIME=300
-
-export HDF5_USE_FILE_LOCKING=FALSE
-time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
-
-# Run the simulation with neurodamus py instead
-module load py-bluepy # h5py
-module load py-neurodamus
-
 export HDF5_USE_FILE_LOCKING=FALSE
 export NEURON_INIT_MPI=1
-# srun neurodamus BlueConfig
-srun special -mpi -python $NEURODAMUS_PYTHON/init.py
+
+# Run the simulation with neurodamus py 
+time srun special -NFRAME 1000 -mpi -python $NEURODAMUS_PYTHON/init.py
+
 ```
 
 - Using py-bluepy or BluePyOpt
