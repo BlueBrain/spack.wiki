@@ -36,15 +36,11 @@ Host bbpcode.epfl.ch
 #SBATCH --error=simout-%j.log
 #SBATCH --mail-user=user.name@company.com
 #SBATCH --mail-type=ALL
-#SBATCH --account= ich002
+#SBATCH --account=ich002
 
-module purge
-module load PrgEnv-intel
+module swap PrgEnv-cray PrgEnv-intel
 module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.08
 module use /apps/hbp/ich002/hbp-spack-deployments/softwares/27-10-2020/install/modules/tcl/cray-cnl7-haswell
-
-# always load neuron module
-module load neuron/7.9.0a
 
 # load only relevant modules needed for your job
 module load neurodamus-hippocampus/1.3-3.1.0 py-neurodamus/2.2.1
