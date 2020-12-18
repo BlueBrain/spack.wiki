@@ -40,7 +40,7 @@ Host bbpcode.epfl.ch
 
 module swap PrgEnv-cray PrgEnv-intel
 module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.08
-module load intel/19.0.1.144
+module swap intel/19.1.1.217 intel/19.0.1.144
 module use /apps/hbp/ich002/hbp-spack-deployments/softwares/27-10-2020/install/modules/tcl/cray-cnl7-haswell
 
 # load only relevant modules needed for your job
