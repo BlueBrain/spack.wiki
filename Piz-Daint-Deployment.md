@@ -61,6 +61,21 @@ time srun special -NFRAME 1000 -mpi -python $NEURODAMUS_PYTHON/init.py
 - Using py-bluepy or BluePyOpt
 
 ```bash
+#!/bin/bash -l
+#SBATCH --job-name="test sim"
+#SBATCH --time=00:30:00
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-core=1
+#SBATCH --ntasks-per-node=36
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=debug
+#SBATCH --constraint=mc
+#SBATCH --output=simout-%j.log
+#SBATCH --error=simout-%j.log
+#SBATCH --mail-user=user.name@company.com
+#SBATCH --mail-type=ALL
+#SBATCH --account=ich002
+
 module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.08
 module load intel/19.0.1.144
 
