@@ -1,8 +1,8 @@
 ### List of latest packages deployed
 
-- neurodamus-hippocampus/1.3-3.1.0
-- neuron/7.9.0a
-- py-neurodamus/2.2.1
+- neurodamus-hippocampus/1.4.1-3.2.0
+- neuron/8.0a
+- py-neurodamus/2.4.0
 - py-bluepy/0.14.14
 - py-bluepyopt/1.9.37
 - py-sonata-network-reduction/0.1.0
@@ -44,7 +44,7 @@ module swap intel/19.1.1.217 intel/19.0.1.144
 module use /apps/hbp/ich002/hbp-spack-deployments/softwares/27-10-2020/install/modules/tcl/cray-cnl7-haswell
 
 # load only relevant modules needed for your job
-module load neurodamus-hippocampus/1.3-3.1.0 py-neurodamus/2.2.1
+module load neurodamus-hippocampus/1.4.1-3.2.0 py-neurodamus/2.4.0
 
 # Avoid warnings during execution
 export PMI_NO_FORK=1
