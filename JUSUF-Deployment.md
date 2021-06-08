@@ -1,11 +1,11 @@
 ### List of latest packages deployed
 
-- neurodamus-hippocampus/1.0
-- neurodamus-neocortex/1.0
-- neurodamus-mousify/1.0
-- neuron/7.9.0a
-- py-neurodamus/2.0.0
-- py-bluepy/0.14.14
+- neurodamus-hippocampus/1.5-3.3.0
+- neurodamus-neocortex/1.4-3.3.0
+- neurodamus-mousify/1.4-3.3.0
+- neuron/8.0.0
+- py-neurodamus/2.6.0
+- py-bluepy/2.3.0
 - py-bluepyopt/1.9.37
 - py-sonata-network-reduction/0.1.0
 
@@ -31,19 +31,19 @@ Host bbpcode.epfl.ch
 #SBATCH --partition=batch
 #SBATCH --mail-user=email
 #SBATCH --mail-type=ALL
-#SBATCH --account=icei-hbp-2020-0001
+#SBATCH --account=icei-hbp-2020-0013
 
 module purge
-module load Intel/2019.5.281-GCC-8.3.0 IntelMPI/2019.6.154 HDF5
-module use /p/project/icei-hbp-2020-0001/software-deployment/HBP/jusuf/29-10-2020/modules/tcl/linux-centos7-zen
+module load Intel/2020.2.254-GCC-9.3.0 ParaStationMPI/5.4.7-1 HDF5
+module load Python/3.8.5 SciPy-Stack/2020-Python-3.8.5
+module use /p/project/icei-hbp-2020-0013/software-deployment/HBP/jusuf/03-06-2021/modules/tcl/linux-centos7-zen2/
 
 # load only relevant modules needed for your job
-module load neurodamus-hippocampus/1.0
+module load neurodamus-hippocampus/1.5-3.3.0
 
 time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
 
 # Run the simulation with neurodamus py instead
-module load py-bluepy # h5py
 module load py-neurodamus
 
 srun neurodamus BlueConfig
@@ -52,13 +52,11 @@ srun neurodamus BlueConfig
 - Using py-bluepy or BluePyOpt
 
 ```bash
-module load Python/3.6.8
-module load SciPy-Stack/2019a-Python-3.6.8
 
-module use /p/project/icei-hbp-2020-0001/software-deployment/HBP/jusuf/29-10-2020/modules/tcl/linux-centos7-zen
+module use /p/project/icei-hbp-2020-0013/software-deployment/HBP/jusuf/03-06-2021/modules/tcl/linux-centos7-zen2/
 
 # always load neuron module
-module load neuron/7.9.0a
+module load neuron/8.0.0
 
 # load only relevant modules needed for your job
 module load py-bluepyopt
