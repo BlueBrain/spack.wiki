@@ -53,6 +53,7 @@ srun neurodamus BlueConfig
 
 ```bash
 
+module load Python/3.8.5 SciPy-Stack/2020-Python-3.8.5
 module use /p/project/icei-hbp-2020-0013/software-deployment/HBP/jusuf/03-06-2021/modules/tcl/linux-centos7-zen2/
 
 # always load neuron module
