@@ -1,14 +1,14 @@
 ### List of latest packages deployed
 
-- neurodamus-hippocampus/1.4.1-3.2.0
-- neuron/8.0a
-- py-neurodamus/2.4.0
-- py-bluepy/0.16.0
-- py-bluepyopt/1.9.37
-- py-sonata-network-reduction/0.1.0
-- py-bglibpy/4.4.20
-- psp-validation/0.3.2
-- emsim/1.0.1
+- neurodamus-hippocampus/1.6-2.10.1
+- neuron/8.0.2
+- py-neurodamus/2.10.1
+- py-bluepy/2.4.3
+- py-bluepyopt/1.10.38
+- py-sonata-network-reduction/0.1.8
+- py-libsonata/0.1.11
+- psp-validation/0.4.0
+- emsim/1.0.1    
 
 ### Instructions for Using Software Stack
 
@@ -39,13 +39,14 @@ Host bbpcode.epfl.ch
 #SBATCH --mail-type=ALL
 #SBATCH --account=ich002
 
-module swap PrgEnv-cray PrgEnv-intel
-module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.11
-module swap intel/19.1.1.217 intel/19.0.1.144
-module use /apps/hbp/ich002/hbp-spack-deployments/softwares/12-02-2021/install/modules/tcl/cray-cnl7-haswell
+module purge
+module load PrgEnv-intel intel
+module load daint-mc cray-python/3.9.4.1
+
+module use /apps/hbp/ich002/hbp-spack-deployments/softwares/23-02-2022/modules/tcl/cray-cnl7-haswell
 
 # load only relevant modules needed for your job
-module load neurodamus-hippocampus/1.4.1-3.2.0 py-neurodamus/2.4.0
+module load neurodamus-hippocampus py-neurodamus
 
 # Avoid warnings during execution
 export PMI_NO_FORK=1
@@ -77,13 +78,12 @@ time srun special -NFRAME 1000 -mpi -python $NEURODAMUS_PYTHON/init.py
 #SBATCH --mail-type=ALL
 #SBATCH --account=ich002
 
-module load daint-mc cray-python/3.8.2.1 PyExtensions/python3-CrayGNU-20.11
-module load intel/19.0.1.144
+module load daint-mc cray-python/3.9.4.1
 
-module use /apps/hbp/ich002/hbp-spack-deployments/softwares/27-10-2020/install/modules/tcl/cray-cnl7-haswell
+module use /apps/hbp/ich002/hbp-spack-deployments/softwares/23-02-2022/modules/tcl/cray-cnl7-haswell
 
 # always load neuron module
-module load neuron/8.0a
+module load neuron/8.0.2
 
 # load only relevant modules needed for your job
 module load py-bluepyopt
