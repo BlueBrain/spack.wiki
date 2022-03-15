@@ -7,6 +7,7 @@
 - py-bluepyopt/1.10.38
 - py-sonata-network-reduction/0.1.8
 - py-libsonata/0.1.11
+- py-netpyne/1.0.2
 - psp-validation/0.4.0
 - emsim/1.0.1    
 
@@ -93,6 +94,7 @@ module load py-bluepyopt
 module load py-sonata-network-reduction
 module load py-bluepy
 module load psp-validation
+module load py-netpyne
 
 # Avoid warnings during execution
 export PMI_NO_FORK=1
@@ -103,6 +105,7 @@ $ python
 >>> import bluepy
 >>> import pandas
 >>> import bluepyopt
+>>> import netpyne
 ```
 
 ### Visualisation stack deployment on Piz Daint
