@@ -80,6 +80,8 @@ srun special -mpi -python $NEURODAMUS_PYTHON/init.py
 #SBATCH --account=ich002
 
 module load daint-mc cray-python/3.9.4.1
+# If needed for analysis
+module load matplotlib numpy
 
 module use /apps/hbp/ich002/hbp-spack-deployments/softwares/23-02-2022/modules/tcl/cray-cnl7-haswell
 
