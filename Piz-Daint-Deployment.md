@@ -123,7 +123,8 @@ Pop:(0, 0)|srun: error: nid00108: tasks 0-6,8-35: Segmentation fault
 It is possible that you need to adapt certain blocks in the BlueConfig.
 If you are updating tau_r_NMDA and tau_d_NMDA variables via SynapseConfigure in BlueConfig, they are now RANGE variables instead of GLOBAL. 
 For that reason, you would have to update the relevant BlueConfig blocks. 
-For example:
+
+For example, use this syntax:
 ```
 SynapseConfigure %s.NMDA_ratio = 1.22 %s.tau_r_NMDA = 3.9 %s.tau_d_NMDA = 148.5
 ```
