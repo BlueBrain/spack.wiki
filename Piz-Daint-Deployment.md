@@ -110,7 +110,7 @@ $ python
 
 ### Known issues
 
-If your simulation fails with a segmentation fault after something like
+If your simulation fails with a segmentation fault after something like this:
 ```
 [STEP] ================ INSTANTIATING SIMULATION ================
 [STEP] Handling Replay
@@ -119,13 +119,18 @@ If your simulation fails with a segmentation fault after something like
 [INFO]  * Connections among hippocampus_neurons -> hippocampus_neurons, attach src: True
 Pop:(0, 0)|srun: error: nid00108: tasks 0-6,8-35: Segmentation fault
 ```
+
 It is possible that you need to adapt certain blocks in the BlueConfig.
 If you are updating tau_r_NMDA and tau_d_NMDA variables via SynapseConfigure in BlueConfig, they are now RANGE variables instead of GLOBAL. 
 For that reason, you would have to update the relevant BlueConfig blocks. 
 For example:
-```SynapseConfigure %s.NMDA_ratio = 1.22 %s.tau_r_NMDA = 3.9 %s.tau_d_NMDA = 148.5```
+```
+SynapseConfigure %s.NMDA_ratio = 1.22 %s.tau_r_NMDA = 3.9 %s.tau_d_NMDA = 148.5
+```
 instead of:
-```SynapseConfigure %s.NMDA_ratio = 1.22 tau_r_NMDA_ProbAMPANMDA_EMS = 3.9   tau_d_NMDA_ProbAMPANMDA_EMS = 148.5```
+```
+SynapseConfigure %s.NMDA_ratio = 1.22 tau_r_NMDA_ProbAMPANMDA_EMS = 3.9   tau_d_NMDA_ProbAMPANMDA_EMS = 148.5
+```
 
 ### Visualisation stack deployment on Piz Daint
 
