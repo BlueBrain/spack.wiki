@@ -9,7 +9,8 @@
 - py-libsonata/0.1.11
 - py-netpyne/1.0.2
 - psp-validation/0.4.0
-- emsim/1.0.1    
+- emsim/1.0.1
+- py-matplotlib/3.4.3
 
 ### Instructions for Using Software Stack
 
@@ -88,14 +89,15 @@ module use /apps/hbp/ich002/hbp-spack-deployments/softwares/23-02-2022/modules/t
 # always load neuron module
 module load neuron/8.0.2
 
-# if matplotlib/numpy are needed, make sure to load py-netpyne before
-module load py-netpyne
+# if matplotlib/numpy are needed
+module load py-matplotlib
 
 # load only relevant modules needed for your job
 module load py-bluepyopt
 module load py-sonata-network-reduction
 module load py-bluepy
 module load psp-validation
+module load py-netpyne
 
 # Avoid warnings during execution
 export PMI_NO_FORK=1
