@@ -88,12 +88,14 @@ module use /apps/hbp/ich002/hbp-spack-deployments/softwares/23-02-2022/modules/t
 # always load neuron module
 module load neuron/8.0.2
 
+# if matplotlib/numpy are needed, make sure to load py-netpyne before
+module load py-netpyne
+
 # load only relevant modules needed for your job
 module load py-bluepyopt
 module load py-sonata-network-reduction
 module load py-bluepy
 module load psp-validation
-module load py-netpyne
 
 # Avoid warnings during execution
 export PMI_NO_FORK=1
