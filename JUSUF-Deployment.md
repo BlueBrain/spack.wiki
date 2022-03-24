@@ -1,13 +1,15 @@
 ### List of latest packages deployed
 
-- neurodamus-hippocampus/1.5-3.3.0
-- neurodamus-neocortex/1.4-3.3.0
-- neurodamus-mousify/1.4-3.3.0
-- neuron/8.0.0
-- py-neurodamus/2.6.0
-- py-bluepy/2.3.0
-- py-bluepyopt/1.9.37
-- py-sonata-network-reduction/0.1.0
+- neurodamus-hippocampus/1.6-2.10.1
+- neurodamus-neocortex/1.6-2.10.1
+- neurodamus-mousify/1.6-2.10.1
+- neuron/8.0.2
+- py-neurodamus/2.10.1
+- py-bluepy/2.4.3
+- py-bluepyopt/1.10.38
+- py-sonata-network-reduction/0.1.8
+- psp-validation/0.4.0
+- py-netpyne/1.0.2
 
 ### Instructions for Using Software Stack
 
@@ -34,39 +36,51 @@ Host bbpcode.epfl.ch
 #SBATCH --account=icei-hbp-2020-0013
 
 module purge
-module load Intel/2020.2.254-GCC-9.3.0 ParaStationMPI/5.4.7-1 HDF5
-module load Python/3.8.5 SciPy-Stack/2020-Python-3.8.5
-module use /p/project/icei-hbp-2020-0013/software-deployment/HBP/jusuf/03-06-2021/modules/tcl/linux-centos7-zen2/
+module load Stages/2022
+module load Intel/2021.4.0 ParaStationMPI/5.5.0-1
+module load HDF5/1.12.1
+
+module load Python/3.9.6
+module load SciPy-Stack/2021b
+module unload XZ/.5.2.5
+
+module use /p/project/icei-hbp-2020-0013/software-deployment/HBP/jusuf/23-02-2022/modules/lmod/linux-rocky8-x86_64/Core/
 
 # load only relevant modules needed for your job
-module load neurodamus-hippocampus/1.5-3.3.0
+module load neurodamus-hippocampus/1.6-2.10.1
+module load py-neurodamus/2.10.1
 
-time srun special -NFRAME 1000 $HOC_LIBRARY_PATH/init.hoc -mpi
-
-# Run the simulation with neurodamus py instead
-module load py-neurodamus
-
-srun neurodamus BlueConfig
+time srun special -mpi -python $NEURODAMUS_PYTHON/init.py 
 ```
 
 - Using py-bluepy or BluePyOpt
 
 ```bash
 
-module load Intel/2020.2.254-GCC-9.3.0 ParaStationMPI/5.4.7-1 HDF5
-module load Python/3.8.5 SciPy-Stack/2020-Python-3.8.5
-module use /p/project/icei-hbp-2020-0013/software-deployment/HBP/jusuf/03-06-2021/modules/tcl/linux-centos7-zen2/
+module purge
+module load Stages/2022
+module load Intel/2021.4.0 ParaStationMPI/5.5.0-1
+module load HDF5/1.12.1
+
+module load Python/3.9.6
+module load SciPy-Stack/2021b
+module unload XZ/.5.2.5
+
+module use /p/project/icei-hbp-2020-0013/software-deployment/HBP/jusuf/23-02-2022/modules/lmod/linux-rocky8-x86_64/Core/
 
 # always load neuron module
-module load neuron/8.0.0
+module load neuron/8.0.2
 
 # load only relevant modules needed for your job
 module load py-bluepyopt
 module load py-sonata-network-reduction
 module load py-bluepy
+module load py-netpyne
 
 $ python
 >>> import bluepy
 >>> import pandas
 >>> import bluepyopt
+>>> import netpyne
+...
 ```
