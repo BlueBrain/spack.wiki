@@ -13,7 +13,7 @@
 
 ### Instructions for Using Software Stack
 
-- Make sure SSH key from JUDOR account is added to bbpcode and SSH config is in place:	
+- Make sure SSH key from JUSUF account is added to bbpcode and SSH config is in place:	
 
 ```	
 $ cat ~/.ssh/config	
