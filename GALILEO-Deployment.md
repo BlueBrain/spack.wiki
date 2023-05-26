@@ -42,6 +42,7 @@ module load python/3.8.12--intel--2021.4.0
 module use /g100_work/icei_H_Ebrait/software-deployment/HBP/22-05-2023/modules/linux-centos8-cascadelake/
 
 # Load bluepyopt
+module load neuron/9.0.a6
 module load py-bluepyopt/1.13.86 py-matplotlib/3.6.2
 
 $ python
