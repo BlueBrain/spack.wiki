@@ -12,7 +12,7 @@
 - Run a simulation with neurodamus
 ```bash
 #!/bin/bash -l
-#SBATCH --job-name=bluepyopt_neurodamus_test
+#SBATCH --job-name=neurodamus_test
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=36
 #SBATCH -A icei_H_Ebrait
