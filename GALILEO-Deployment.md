@@ -1,14 +1,47 @@
+### List of latest packages deployed
+          
+- neurodamus-hippocampus/1.8-2.15.0-2.7.0
+- neurodamus-neocortex/1.11-2.15.0-2.7.0
+- py-neurodamus/2.15.0
+- neuron/9.0.a6
+- py-bluepyopt/1.13.86
+- py-matplotlib/3.6.2
+
 ### Instructions for Using Software Stack
 
-- Usage of BluepyOpt
-```
-module purge
-module load intel/pe-xe-2018--binary gnu/7.3.0
-module load intelmpi/2018--binary
-module load python/3.6.4
+- Run a simulation with neurodamus
+```bash
+#SBATCH --job-name=bluepyopt_neurodamus_test
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=36
+#SBATCH -A icei_H_Ebrait
+#SBATCH --time=00:30:00
+#SBATCH -p g100_usr_prod
 
-module use /gpfs/work/HBP_CDP21_it_1/pkumbhar/HBP/galileo/25-03-2020/modules/tcl/linux-centos7-broadwell
-module load neuron/7.8.0b py-bluepyopt/1.9.12 py-matplotlib/2.2.3
+module purge
+module load gcc/10.2.0
+module load intel/oneapi-2022--binary intelmpi/oneapi-2022--binary
+module load python/3.8.12--intel--2021.4.0
+
+module use /g100_work/icei_H_Ebrait/software-deployment/HBP/22-05-2023/modules/linux-centos8-cascadelake/
+
+# Load neurodamus
+module load neurodamus-hippocampus/1.8-2.15.0-2.7.0
+
+srun special -mpi -python $NEURODAMUS_PYTHON/init.py 
+```
+
+- Using py-bluepy or BluePyOpt
+```bash
+module purge
+module load gcc/10.2.0
+module load intel/oneapi-2022--binary intelmpi/oneapi-2022--binary
+module load python/3.8.12--intel--2021.4.0
+
+module use /g100_work/icei_H_Ebrait/software-deployment/HBP/22-05-2023/modules/linux-centos8-cascadelake/
+
+# Load bluepyopt
+module load py-bluepyopt/1.13.86 py-matplotlib/3.6.2
 
 $ python
 >>> import bluepyopt
