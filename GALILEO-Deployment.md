@@ -26,7 +26,7 @@ module load python/3.8.12--intel--2021.4.0
 module use /g100_work/icei_H_Ebrait/software-deployment/HBP/22-05-2023/modules/linux-centos8-cascadelake/
 
 # Load neurodamus
-module load neurodamus-hippocampus/1.8-2.15.0-2.7.0
+module load neurodamus-hippocampus/1.8-2.15.0-2.7.0 py-neurodamus/2.15.0
 
 srun special -mpi -python $NEURODAMUS_PYTHON/init.py 
 ```
