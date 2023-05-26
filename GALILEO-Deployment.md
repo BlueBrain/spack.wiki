@@ -11,6 +11,7 @@
 
 - Run a simulation with neurodamus
 ```bash
+#!/bin/bash -l
 #SBATCH --job-name=bluepyopt_neurodamus_test
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=36
