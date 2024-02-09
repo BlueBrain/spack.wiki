@@ -3,9 +3,9 @@
 - neurodamus-hippocampus/1.8-2.15.0-2.7.0
 - neurodamus-neocortex/1.11-2.15.0-2.7.0
 - py-neurodamus/2.15.0
-- neuron/9.0.a6
-- py-bluepyopt/1.13.86
-- py-matplotlib/3.6.2
+- neuron/9.0.a15
+- py-bluepyopt/1.14.4
+- py-matplotlib/3.7.3
 
 ### Instructions for Using Software Stack
 
@@ -39,11 +39,11 @@ module load gcc/10.2.0
 module load intel/oneapi-2022--binary intelmpi/oneapi-2022--binary
 module load python/3.8.12--intel--2021.4.0
 
-module use /g100_work/icei_H_Ebrait/software-deployment/HBP/22-05-2023/modules/linux-centos8-cascadelake/
+module use /g100_work/icei_H_Ebrait/software-deployment/HBP/08-02-2024/modules/linux-centos8-cascadelake/
 
 # Load bluepyopt
-module load neuron/9.0.a6
-module load py-bluepyopt/1.13.86 py-matplotlib/3.6.2
+module load neuron
+module load py-bluepyopt py-matplotlib
 
 $ python
 >>> import bluepyopt
